@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>lesss gooo</p>
+
+    <script>
+        function getrandomint(min,max){
+            return Math.floor(Math.random()*(max-min+1)+min);
+        }
+        function getcomputerchoice(){
+            
+            let result = getrandomint(0,2);
+
+            if(result === 0){
+                return "rock";
+            }else if(result ===1){
+                return "paper"
+            }else{
+                return "scissor";}
+        }
+    
+        function gethumanchoice(){
+
+            let result2 = prompt("Enter your choice rock,paper or scissor");
+            return result2.toLowerCase();
+        }
+
+        let humanscore = 0;
+        let computerscore = 0;
+
+
+
+        function playround(humanchoice,computerchoice){
+
+
+            if(humanchoice === computerchoice){
+                console.log("it's a draw");
+                }else if((humanchoice === "rock" && computerchoice === "scissor") || 
+                (humanchoice === "paper" && computerchoice === "rock") || 
+                (humanchoice === "scissor" && computerchoice === "paper")
+            ){
+                humanscore++;
+                console.log(`you won ${humanchoice} beats ${computerchoice}`)
+            }else{
+                computerscore++;
+                console.log(`you lost ${computerchoice} beats ${humanchoice}`);
+            }
+        }
+
+        function playgame(){
+            for(let i = 0;i<5;i++){
+                const humanchoice = gethumanchoice();
+                const computerchoice = getcomputerchoice();
+                playround(humanchoice,computerchoice);
+            }
+            console.log(`Final score -- you:${humanscore},computer: ${computerscore}`);
+        }
+
+        playgame();
+
+
+
+
+        
+       
+    </script>
+</body>
+</html>
