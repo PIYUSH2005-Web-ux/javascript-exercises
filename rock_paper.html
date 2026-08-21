@@ -12,7 +12,7 @@
         function getrandomint(min,max){
             return Math.floor(Math.random()*(max-min+1)+min);
         }
-        function getcomputerchoice(){
+        function getComputerChoice(){
             
             let result = getrandomint(0,2);
 
@@ -23,50 +23,81 @@
             }else{
                 return "scissor";}
         }
-    
-        function gethumanchoice(){
-
-            let result2 = prompt("Enter your choice rock,paper or scissor");
-            return result2.toLowerCase();
-        }
 
         let humanscore = 0;
         let computerscore = 0;
+        let gameOver = false;
 
 
+        const scoreDisplay = document.createElement("p");
+        scoreDisplay.textContent = "You : 0 | Computer : 0 ";
+        document.body.appendChild(scoreDisplay);
 
-        function playround(humanchoice,computerchoice){
+        const resultDisplay = document.createElement("p");
+        document.body.appendChild(resultDisplay);
+
+        const choices = ["rock", "paper", "scissor"];
+
+        choices.forEach((choice) => {
+            const button = document.createElement("button");
+
+            button.textContent = choice;
+
+            button.style.padding = "15px 30px";
+            button.style.margin = " 10px";
+            button.style.margin = "magenta";
+            button.style.border = " none";
+            button.style.backgroundColor = "pink";
+            button.style.borderRadius = "10px";
+            button.style.fontSize = "18";
+
+            button.addEventListener("click", () => {
+                playGame(choice);
+            });
+
+            document.body.appendChild(button);
+        });
+
+        function playGame(humanChoice){
+
+            if(gameOver){
+                return;
+            }
+
+            const computerChoice = getComputerChoice();
+
+            playRound(humanChoice,computerChoice);
+
+            scoreDisplay.textContent = 
+                `You: ${humanscore} | Computer: ${computerscore}`;
+
+            if(humanscore === 5){
+                resultDisplay.textContent = "you win the game";
+                gameOver = true;
+            }else if(computerscore === 5){
+                resultDisplay.textContent = "computer wins the game ";
+                gameOver = true;
+            }
+            
+        }
+
+
+        function playRound(humanchoice,computerchoice){
 
 
             if(humanchoice === computerchoice){
-                console.log("it's a draw");
+                alert("it's a draw");
                 }else if((humanchoice === "rock" && computerchoice === "scissor") || 
                 (humanchoice === "paper" && computerchoice === "rock") || 
                 (humanchoice === "scissor" && computerchoice === "paper")
             ){
                 humanscore++;
-                console.log(`you won ${humanchoice} beats ${computerchoice}`)
+                alert(`you won ${humanchoice} beats ${computerchoice}`)
             }else{
                 computerscore++;
-                console.log(`you lost ${computerchoice} beats ${humanchoice}`);
+                alert(`you lost ${computerchoice} beats ${humanchoice}`);
             }
-        }
-
-        function playgame(){
-            for(let i = 0;i<5;i++){
-                const humanchoice = gethumanchoice();
-                const computerchoice = getcomputerchoice();
-                playround(humanchoice,computerchoice);
-            }
-            console.log(`Final score -- you:${humanscore},computer: ${computerscore}`);
-        }
-
-        playgame();
-
-
-
-
-        
+        }         
        
     </script>
 </body>
